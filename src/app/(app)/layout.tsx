@@ -7,6 +7,7 @@ import {
   Settings,
   PanelLeft,
   Search,
+  UserPlus,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -36,6 +37,7 @@ const navItems = [
   { href: '/tasks', icon: ListChecks, label: 'Tasks' },
   { href: '/reports', icon: FileText, label: 'Reports' },
   { href: '/settings', icon: Settings, label: 'Settings' },
+  { href: '/onboard', icon: UserPlus, label: 'Onboard' },
 ];
 
 function AppSidebar() {
