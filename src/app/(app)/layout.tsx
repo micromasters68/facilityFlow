@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -92,7 +93,7 @@ function AppSidebar() {
               </SidebarMenuButton>
             </SidebarMenuItem>
           ))}
-          <SidebarMenuItem>
+          <SidebarMenuItem asChild>
             <Collapsible defaultOpen={isOnboardPath}>
               <CollapsibleTrigger asChild>
                 <SidebarMenuButton
@@ -187,7 +188,7 @@ function MobileSidebar() {
                 </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
-            <SidebarMenuItem>
+            <SidebarMenuItem asChild>
               <Collapsible defaultOpen={isOnboardPath}>
                 <CollapsibleTrigger asChild>
                   <SidebarMenuButton
