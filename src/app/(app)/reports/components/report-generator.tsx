@@ -1,6 +1,6 @@
 "use client";
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState, useFormStatus } from 'react';
 import { createComplianceReport } from '@/lib/actions';
 import {
   Card,
@@ -29,6 +29,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 const initialState = {
   success: false,
   message: '',
+  report: undefined,
 };
 
 function SubmitButton() {
@@ -46,7 +47,7 @@ function SubmitButton() {
 }
 
 export function ReportGenerator() {
-  const [state, formAction] = useFormState(createComplianceReport, initialState);
+  const [state, formAction] = useActionState(createComplianceReport, initialState);
   const [date, setDate] = React.useState<DateRange | undefined>();
 
   return (

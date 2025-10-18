@@ -41,6 +41,7 @@ export async function createComplianceReport(
         validatedFields.error.flatten().fieldErrors.facilityName?.[0] ||
         validatedFields.error.flatten().fieldErrors.dateRange?.[0] ||
         'Invalid input.',
+      report: undefined,
     };
   }
 
@@ -64,6 +65,7 @@ export async function createComplianceReport(
     return {
       success: false,
       message: 'An unexpected error occurred while generating the report.',
+      report: undefined,
     };
   }
 }
