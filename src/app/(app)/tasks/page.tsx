@@ -1,9 +1,10 @@
 
+
 'use client';
 
 import Link from 'next/link';
 import { tasks } from '@/lib/data';
-import type { Task, TaskStatus, UserRole } from '@/lib/types';
+import type { Task, TaskStatus } from '@/lib/types';
 import { Badge } from '@/components/ui/badge';
 import {
   Card,
@@ -31,6 +32,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
 import { format, formatDistanceToNow } from 'date-fns';
+import { currentUserRole } from '@/lib/config';
 
 const statusStyles: Record<TaskStatus, string> = {
   pending: 'border-blue-500/50 bg-blue-500/10 text-blue-700 dark:text-blue-400',
@@ -101,8 +103,6 @@ function TaskCard({ task }: { task: Task }) {
 }
 
 export default function TasksPage() {
-  // MOCK: Simulate a logged-in user.
-  const currentUserRole: UserRole = 'supervisor';
   const canCreateTasks = currentUserRole === 'admin' || currentUserRole === 'supervisor';
 
   return (

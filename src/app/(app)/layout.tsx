@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import {
@@ -9,15 +10,7 @@ import {
   PanelLeft,
   Search,
   UserPlus,
-  Building,
-  Building2,
-  Landmark,
-  Layers,
   ChevronDown,
-  Map as MapIcon,
-  MapPin,
-  Users,
-  Shield,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -44,46 +37,8 @@ import { UserNav } from '@/components/user-nav';
 import { Input } from '@/components/ui/input';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { cn } from '@/lib/utils';
-import type { User, UserRole } from '@/lib/types';
-import { users } from '@/lib/data';
+import { navItems, onboardSubItems, settingsItem, visibleOnboardItems } from '@/lib/config';
 
-const navItems = [
-  { href: '/dashboard', icon: Home, label: 'Dashboard' },
-  { href: '/tasks', icon: ListChecks, label: 'Tasks' },
-  { href: '/reports', icon: FileText, label: 'Reports' },
-];
-
-const onboardSubItems = [
-  { href: '/onboard/city', icon: Landmark, label: 'City', requiredRole: 'admin' },
-  { href: '/onboard/facility', icon: Building2, label: 'Facility' },
-  { href: '/onboard/building', icon: Building, label: 'Building' },
-  { href: '/onboard/floor', icon: Layers, label: 'Floor' },
-  { href: '/map', icon: MapIcon, label: 'Map' },
-  { href: '/location', icon: MapPin, label: 'Location' },
-  { href: '/staff', icon: Users, label: 'Staff' },
-  { href: '/role', icon: Shield, label: 'Role' },
-];
-
-const settingsItem = { href: '/settings', icon: Settings, label: 'Settings' };
-
-// MOCK: Simulate a logged-in user. We will use 'supervisor' as 'Facility Manager' for now.
-// To test the Super User (admin), change this to 'admin'.
-const currentUserRole: UserRole = 'supervisor';
-
-const getVisibleOnboardItems = (role: UserRole) => {
-    return onboardSubItems.filter(item => {
-        if (role === 'admin') {
-            return true; // Admin sees everything
-        }
-        if (role === 'supervisor' && item.requiredRole !== 'admin') {
-            return true; // Supervisor sees everything except items requiring admin
-        }
-        return !item.requiredRole;
-    });
-};
-
-const visibleOnboardItems = getVisibleOnboardItems(currentUserRole);
 
 function AppSidebar() {
   const pathname = usePathname();

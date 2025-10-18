@@ -14,11 +14,10 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { LogOut, User as UserIcon, Settings } from 'lucide-react';
 import { users } from '@/lib/data'; // Mock data
+import { currentUserRole } from '@/lib/config';
 
 export function UserNav() {
-  // MOCK: Simulate a logged-in user. We will use 'supervisor' as 'Facility Manager' for now.
-  // To test the Super User (admin), change this to 'admin'.
-  const user = users.find(u => u.role === 'supervisor'); 
+  const user = users.find(u => u.role === currentUserRole); 
 
   if (!user) return null;
 

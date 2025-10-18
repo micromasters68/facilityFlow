@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -46,8 +47,8 @@ import {
   ChartContainer,
   ChartTooltipContent,
 } from '@/components/ui/chart';
-import { tasks, users } from '@/lib/data';
-import type { Task, TaskStatus, UserRole } from '@/lib/types';
+import { tasks } from '@/lib/data';
+import type { Task, TaskStatus } from '@/lib/types';
 import * as React from 'react';
 import {
   Select,
@@ -59,6 +60,7 @@ import {
 import { Label } from '@/components/ui/label';
 import { formatDistanceToNow } from 'date-fns';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { currentUserRole } from '@/lib/config';
 
 const statusConfig: Record<
   TaskStatus,
@@ -150,8 +152,6 @@ function TaskDetailTable({ tasks, title, canReassign }: { tasks: Task[], title: 
 }
 
 export default function DashboardPage() {
-  // MOCK: Simulate a logged-in user.
-  const currentUserRole: UserRole = 'supervisor';
   const canReassign = currentUserRole === 'admin' || currentUserRole === 'supervisor';
 
   const [filteredTasks, setFilteredTasks] = React.useState<Task[]>(tasks);
