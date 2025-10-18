@@ -13,6 +13,10 @@ import {
   Landmark,
   Layers,
   ChevronDown,
+  Map as MapIcon,
+  MapPin,
+  Users,
+  Shield,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -45,6 +49,10 @@ const navItems = [
   { href: '/dashboard', icon: Home, label: 'Dashboard' },
   { href: '/tasks', icon: ListChecks, label: 'Tasks' },
   { href: '/reports', icon: FileText, label: 'Reports' },
+  { href: '/map', icon: MapIcon, label: 'Map' },
+  { href: '/location', icon: MapPin, label: 'Location' },
+  { href: '/staff', icon: Users, label: 'Staff' },
+  { href: '/role', icon: Shield, label: 'Role' },
   { href: '/settings', icon: Settings, label: 'Settings' },
 ];
 
