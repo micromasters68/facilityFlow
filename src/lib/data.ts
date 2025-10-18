@@ -1,3 +1,4 @@
+
 import type { Task, User, AssetType, Role } from './types';
 import { PlaceHolderImages } from './placeholder-images';
 
@@ -62,8 +63,8 @@ export const tasks: Task[] = [
     location: 'Main Lobby',
     assignedTo: 'Alex',
     assignedToAvatar: findImage('user-avatar-1'),
-    dueDate: new Date(new Date().setDate(new Date().getDate() + 1)).toISOString(),
-    status: 'pending',
+    dueDate: new Date(new Date().setDate(new Date().getDate() - 2)).toISOString(),
+    status: 'overdue',
     checklist: [
       { id: 'c1-1', label: 'Wipe down exterior surfaces', isCompleted: false },
       { id: 'c1-2', label: 'Clean drip tray', isCompleted: false },
@@ -77,8 +78,8 @@ export const tasks: Task[] = [
     ],
     beforeImage: findImage('dirty-coffee-machine'),
     feedback: {
-      rating: 2,
-      comment: 'This needs to be completed by the end of the day. Please prioritize.',
+      rating: 1,
+      comment: 'This is now two days overdue. Please complete this task immediately and report back.',
     },
   },
   {
@@ -162,4 +163,28 @@ export const tasks: Task[] = [
       comment: 'Excellent work, the area looks great!',
     },
   },
+  {
+    id: 'task-5',
+    title: 'Pending Task Example',
+    assetName: 'Example Asset',
+    assetType: 'common-area',
+    city: 'New York',
+    facility: 'Headquarters',
+    floor: '3rd Floor',
+    location: 'East Wing',
+    assignedTo: 'Alex',
+    assignedToAvatar: findImage('user-avatar-1'),
+    dueDate: new Date(new Date().setDate(new Date().getDate() + 2)).toISOString(),
+    status: 'pending',
+    checklist: [
+      { id: 'c5-1', label: 'Item 1', isCompleted: false },
+      { id: 'c5-2', label: 'Item 2', isCompleted: false },
+    ],
+    feedback: {
+        rating: 3,
+        comment: 'Please make sure to check the new cleaning guidelines before starting.',
+    }
+  },
 ];
+
+    
