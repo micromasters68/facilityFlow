@@ -9,6 +9,7 @@ import {
   ListChecks,
 } from 'lucide-react';
 import type { ChartConfig } from '@/components/ui/chart';
+import Link from 'next/link';
 import {
   Bar,
   BarChart,
@@ -224,7 +225,9 @@ export default function DashboardPage() {
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
-                          <DropdownMenuItem>View Details</DropdownMenuItem>
+                          <DropdownMenuItem asChild>
+                            <Link href={`/tasks/${task.id}`}>View Details</Link>
+                          </DropdownMenuItem>
                           <DropdownMenuItem>Re-assign</DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
