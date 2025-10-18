@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "dirty-coffee-machine",
+      "description": "A coffee machine before cleaning, showing coffee stains and smudges.",
+      "imageUrl": "https://images.unsplash.com/photo-1603814744509-57b74d605fc2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxkaXJ0eSUyMG1hY2hpbmV8ZW58MHx8fHwxNzYwODEyNzYyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dirty machine"
+    },
+    {
+      "id": "clean-coffee-machine",
+      "description": "A sparkling clean coffee machine after service.",
+      "imageUrl": "https://images.unsplash.com/photo-1605634591626-d22e59984842?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjbGVhbiUyMG1hY2hpbmV8ZW58MHx8fHwxNzYwODEyNzYxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "clean machine"
+    },
+    {
+      "id": "dirty-toilet",
+      "description": "A public toilet stall before cleaning.",
+      "imageUrl": "https://images.unsplash.com/photo-1664227430687-9299c593e3da?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxkaXJ0eSUyMHRvaWxldHxlbnwwfHx8fDE3NjA3MzcxMTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dirty toilet"
+    },
+    {
+      "id": "clean-toilet",
+      "description": "A pristine and sanitized public toilet stall.",
+      "imageUrl": "https://images.unsplash.com/photo-1758448018619-4cbe2250b9ad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2xlYW4lMjB0b2lsZXR8ZW58MHx8fHwxNzYwNzM3MTE1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "clean toilet"
+    },
+    {
+      "id": "empty-water-dispenser",
+      "description": "A water dispenser with an empty bottle.",
+      "imageUrl": "https://images.unsplash.com/photo-1548435113-a5840e012cc6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxlbXB0eSUyMGRpc3BlbnNlcnxlbnwwfHx8fDE3NjA4MTI3NjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "empty dispenser"
+    },
+    {
+      "id": "full-water-dispenser",
+      "description": "A refilled and sanitized water dispenser.",
+      "imageUrl": "https://images.unsplash.com/photo-1650554965522-791615f30079?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmdWxsJTIwZGlzcGVuc2VyfGVufDB8fHx8MTc2MDgxMjc2MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "full dispenser"
+    },
+    {
+      "id": "user-avatar-1",
+      "description": "Avatar for a user named Alex.",
+      "imageUrl": "https://images.unsplash.com/photo-1540569014015-19a7be504e3a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjA3MzA4MTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "user-avatar-2",
+      "description": "Avatar for a user named Sam.",
+      "imageUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjA3MzA4MTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    }
+  ]
 }
