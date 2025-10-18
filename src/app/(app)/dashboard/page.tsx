@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Clock,
   MoreHorizontal,
+  ListChecks,
 } from 'lucide-react';
 import type { ChartConfig } from '@/components/ui/chart';
 import {
