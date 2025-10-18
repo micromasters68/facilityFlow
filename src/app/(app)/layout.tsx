@@ -8,10 +8,20 @@ import {
   PanelLeft,
   Search,
   UserPlus,
+  Building,
+  Building2,
+  Landmark,
+  Layers,
+  ChevronDown,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import * as React from 'react';
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from '@/components/ui/collapsible';
 
 import {
   SidebarProvider,
@@ -22,8 +32,6 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarFooter,
-  SidebarInset,
-  useSidebar,
 } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/icons';
@@ -31,17 +39,26 @@ import { UserNav } from '@/components/user-nav';
 import { Input } from '@/components/ui/input';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { cn } from '@/lib/utils';
 
 const navItems = [
   { href: '/dashboard', icon: Home, label: 'Dashboard' },
   { href: '/tasks', icon: ListChecks, label: 'Tasks' },
   { href: '/reports', icon: FileText, label: 'Reports' },
   { href: '/settings', icon: Settings, label: 'Settings' },
-  { href: '/onboard', icon: UserPlus, label: 'Onboard' },
+];
+
+const onboardSubItems = [
+  { href: '/onboard/city', icon: Landmark, label: 'City' },
+  { href: '/onboard/facility', icon: Building2, label: 'Facility' },
+  { href: '/onboard/building', icon: Building, label: 'Building' },
+  { href: '/onboard/floor', icon: Layers, label: 'Floor' },
 ];
 
 function AppSidebar() {
   const pathname = usePathname();
+  const isOnboardPath = pathname.startsWith('/onboard');
+
   return (
     <Sidebar>
       <SidebarHeader>
@@ -66,6 +83,41 @@ function AppSidebar() {
               </SidebarMenuButton>
             </SidebarMenuItem>
           ))}
+          <Collapsible defaultOpen={isOnboardPath}>
+            <SidebarMenuItem>
+              <CollapsibleTrigger asChild>
+                <SidebarMenuButton
+                  className="w-full justify-between"
+                  isActive={isOnboardPath}
+                  tooltip="Onboard"
+                >
+                  <div className="flex items-center gap-2">
+                    <UserPlus />
+                    <span>Onboard</span>
+                  </div>
+                  <ChevronDown className="size-4 shrink-0 transition-transform duration-200" />
+                </SidebarMenuButton>
+              </CollapsibleTrigger>
+            </SidebarMenuItem>
+            <CollapsibleContent className="data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up overflow-hidden">
+              <ul className="flex flex-col gap-1 ml-7 pl-2 border-l border-border">
+                {onboardSubItems.map((item) => (
+                  <li key={item.href}>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={pathname === item.href}
+                      className="h-8"
+                    >
+                      <Link href={item.href}>
+                        <item.icon />
+                        <span>{item.label}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </li>
+                ))}
+              </ul>
+            </CollapsibleContent>
+          </Collapsible>
         </SidebarMenu>
       </SidebarContent>
       <SidebarFooter className="p-4">
@@ -78,6 +130,7 @@ function AppSidebar() {
 function MobileSidebar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = React.useState(false);
+  const isOnboardPath = pathname.startsWith('/onboard');
 
   React.useEffect(() => {
     setIsOpen(false);
@@ -113,6 +166,40 @@ function MobileSidebar() {
                 </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
+            <Collapsible defaultOpen={isOnboardPath}>
+              <SidebarMenuItem>
+                <CollapsibleTrigger asChild>
+                  <SidebarMenuButton
+                    className="w-full justify-between"
+                    isActive={isOnboardPath}
+                  >
+                     <div className="flex items-center gap-2">
+                      <UserPlus />
+                      <span>Onboard</span>
+                    </div>
+                    <ChevronDown className="size-4 shrink-0 transition-transform duration-200" />
+                  </SidebarMenuButton>
+                </CollapsibleTrigger>
+              </SidebarMenuItem>
+              <CollapsibleContent className="data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up overflow-hidden">
+                <ul className="flex flex-col gap-1 ml-7 pl-2 border-l border-border">
+                  {onboardSubItems.map((item) => (
+                    <li key={item.href}>
+                      <SidebarMenuButton
+                        asChild
+                        isActive={pathname === item.href}
+                        className="h-8"
+                      >
+                        <Link href={item.href}>
+                           <item.icon />
+                          <span>{item.label}</span>
+                        </Link>
+                      </SidebarMenuButton>
+                    </li>
+                  ))}
+                </ul>
+              </CollapsibleContent>
+            </Collapsible>
           </SidebarMenu>
         </SidebarContent>
       </SheetContent>

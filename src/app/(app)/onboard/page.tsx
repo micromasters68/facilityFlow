@@ -1,4 +1,39 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { Landmark, Building2, Building, Layers, ArrowRight } from 'lucide-react';
+import Link from 'next/link';
+
+const features = [
+    {
+        icon: Landmark,
+        title: 'Onboard a City',
+        description: 'Add and configure a new city.',
+        href: '/onboard/city',
+      },
+  {
+    icon: Building2,
+    title: 'Onboard a Facility',
+    description: 'Add a new facility to an existing city.',
+    href: '/onboard/facility',
+  },
+  {
+    icon: Building,
+    title: 'Onboard a Building',
+    description: 'Add a new building to an existing facility.',
+    href: '/onboard/building',
+  },
+  {
+    icon: Layers,
+    title: 'Onboard a Floor',
+    description: 'Add a new floor to an existing building.',
+    href: '/onboard/floor',
+  },
+];
 
 export default function OnboardPage() {
   return (
@@ -8,21 +43,29 @@ export default function OnboardPage() {
           Onboarding
         </h1>
         <p className="text-muted-foreground">
-          Onboard new staff members and manage their training.
+          Onboard new locations, facilities, and staff members.
         </p>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="font-headline">Under Construction</CardTitle>
-          <CardDescription>
-            This page is currently under construction.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <p>Check back later for onboarding features!</p>
-        </CardContent>
-      </Card>
+      <div className="grid gap-6 md:grid-cols-2">
+        {features.map((feature) => (
+          <Card key={feature.title} className="flex flex-col">
+            <CardHeader>
+              <div className="flex items-center gap-4">
+                <feature.icon className="size-8 text-primary" />
+                <CardTitle className="font-headline">{feature.title}</CardTitle>
+              </div>
+              <CardDescription>{feature.description}</CardDescription>
+            </CardHeader>
+            <CardContent className="flex-grow" />
+            <div className="p-6 pt-0">
+               <Link href={feature.href} className="text-sm font-semibold text-primary hover:underline flex items-center gap-2">
+                Get Started <ArrowRight className="size-4" />
+               </Link>
+            </div>
+          </Card>
+        ))}
+      </div>
     </div>
   );
 }
