@@ -1,3 +1,4 @@
+
 'use client';
 
 import * as React from 'react';
@@ -10,10 +11,60 @@ import { Textarea } from "@/components/ui/textarea";
 import { PlusCircle, ShieldCheck } from "lucide-react";
 import { roles as initialRoles } from '@/lib/data';
 import type { Role } from '@/lib/types';
+import { Checkbox } from '@/components/ui/checkbox';
+
+const allPermissions = [
+    { id: 'perm-1', label: 'Create Tasks' },
+    { id: 'perm-2', label: 'Edit Tasks' },
+    { id: 'perm-3', label: 'Delete Tasks' },
+    { id: 'perm-4', label: 'Assign Tasks' },
+    { id
+: 'perm-5', label: 'Manage Users' },
+    { id: 'perm-6', label: 'Generate Reports' },
+    { id: 'perm-7', label: 'Onboard Facilities' },
+    { id: 'perm-8', label: 'View Audit Logs' },
+];
+
+function EditPermissionsDialog({ role }: { role: Role }) {
+    const [open, setOpen] = React.useState(false);
+    
+    return (
+        <Dialog open={open} onOpenChange={setOpen}>
+            <DialogTrigger asChild>
+                <Button variant="outline" size="sm">Edit Permissions</Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-md">
+                <DialogHeader>
+                    <DialogTitle>Edit Permissions for {role.name}</DialogTitle>
+                    <DialogDescription>
+                        Select the permissions for this role.
+                    </DialogDescription>
+                </DialogHeader>
+                <div className="space-y-4 py-4">
+                    <p className="text-sm font-medium text-muted-foreground">This is a placeholder. Functionality to save permissions is not yet implemented.</p>
+                    <div className="grid grid-cols-2 gap-4">
+                        {allPermissions.map(permission => (
+                            <div key={permission.id} className="flex items-center space-x-2">
+                                <Checkbox id={`${role.id}-${permission.id}`} />
+                                <Label htmlFor={`${role.id}-${permission.id}`} className="text-sm font-normal">
+                                    {permission.label}
+                                </Label>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+                <DialogFooter>
+                    <Button type="button" variant="secondary" onClick={() => setOpen(false)}>Cancel</Button>
+                    <Button type="submit" onClick={() => setOpen(false)}>Save Changes</Button>
+                </DialogFooter>
+            </DialogContent>
+        </Dialog>
+    );
+}
 
 export default function RolePage() {
     const [roles, setRoles] = React.useState<Role[]>(initialRoles);
-    const [open, setOpen] = React.useState(false);
+    const [openAddRoleDialog, setOpenAddRoleDialog] = React.useState(false);
     const [newRoleName, setNewRoleName] = React.useState("");
     const [newRoleDescription, setNewRoleDescription] = React.useState("");
 
@@ -29,7 +80,7 @@ export default function RolePage() {
         setRoles([...roles, newRole]);
         setNewRoleName("");
         setNewRoleDescription("");
-        setOpen(false);
+        setOpenAddRoleDialog(false);
     };
 
     return (
@@ -43,7 +94,7 @@ export default function RolePage() {
                         Manage user roles and their access levels.
                     </p>
                 </div>
-                <Dialog open={open} onOpenChange={setOpen}>
+                <Dialog open={openAddRoleDialog} onOpenChange={setOpenAddRoleDialog}>
                     <DialogTrigger asChild>
                         <Button>
                             <PlusCircle className="mr-2 h-4 w-4" />
@@ -103,7 +154,7 @@ export default function RolePage() {
                             <p className="text-sm text-muted-foreground">{role.description}</p>
                         </CardContent>
                         <CardFooter>
-                            <Button variant="outline" size="sm">Edit Permissions</Button>
+                           <EditPermissionsDialog role={role} />
                         </CardFooter>
                     </Card>
                 ))}
