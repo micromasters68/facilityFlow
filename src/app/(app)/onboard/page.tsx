@@ -5,7 +5,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Landmark, Building2, Building, Layers, ArrowRight } from 'lucide-react';
+import { Landmark, Building2, Building, Layers, ArrowRight, MapIcon, MapPin, Users, Shield } from 'lucide-react';
 import Link from 'next/link';
 
 const features = [
@@ -33,6 +33,30 @@ const features = [
     description: 'Add a new floor to an existing building.',
     href: '/onboard/floor',
   },
+  {
+    icon: MapIcon,
+    title: 'Manage Map',
+    description: 'View and manage your assets on a map.',
+    href: '/map',
+  },
+  {
+    icon: MapPin,
+    title: 'Manage Location',
+    description: 'Manage your locations.',
+    href: '/location',
+  },
+  {
+    icon: Users,
+    title: 'Manage Staff',
+    description: 'Manage your staff members.',
+    href: '/staff',
+  },
+  {
+    icon: Shield,
+    title: 'Manage Roles',
+    description: 'Manage roles and permissions.',
+    href: '/role',
+  }
 ];
 
 export default function OnboardPage() {

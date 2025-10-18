@@ -49,10 +49,6 @@ const navItems = [
   { href: '/dashboard', icon: Home, label: 'Dashboard' },
   { href: '/tasks', icon: ListChecks, label: 'Tasks' },
   { href: '/reports', icon: FileText, label: 'Reports' },
-  { href: '/map', icon: MapIcon, label: 'Map' },
-  { href: '/location', icon: MapPin, label: 'Location' },
-  { href: '/staff', icon: Users, label: 'Staff' },
-  { href: '/role', icon: Shield, label: 'Role' },
   { href: '/settings', icon: Settings, label: 'Settings' },
 ];
 
@@ -61,11 +57,15 @@ const onboardSubItems = [
   { href: '/onboard/facility', icon: Building2, label: 'Facility' },
   { href: '/onboard/building', icon: Building, label: 'Building' },
   { href: '/onboard/floor', icon: Layers, label: 'Floor' },
+  { href: '/map', icon: MapIcon, label: 'Map' },
+  { href: '/location', icon: MapPin, label: 'Location' },
+  { href: '/staff', icon: Users, label: 'Staff' },
+  { href: '/role', icon: Shield, label: 'Role' },
 ];
 
 function AppSidebar() {
   const pathname = usePathname();
-  const isOnboardPath = pathname.startsWith('/onboard');
+  const isOnboardPath = onboardSubItems.some(item => pathname.startsWith(item.href)) || pathname.startsWith('/onboard');
 
   return (
     <Sidebar>
@@ -138,7 +138,7 @@ function AppSidebar() {
 function MobileSidebar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = React.useState(false);
-  const isOnboardPath = pathname.startsWith('/onboard');
+  const isOnboardPath = onboardSubItems.some(item => pathname.startsWith(item.href)) || pathname.startsWith('/onboard');
 
   React.useEffect(() => {
     setIsOpen(false);
