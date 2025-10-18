@@ -17,6 +17,9 @@ export type Task = {
   title: string;
   assetName: string;
   assetType: AssetType;
+  city: string;
+  facility: string;
+  floor: string;
   location: string;
   assignedTo: string;
   assignedToAvatar: string;

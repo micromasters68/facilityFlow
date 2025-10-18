@@ -47,7 +47,16 @@ import {
   ChartTooltipContent,
 } from '@/components/ui/chart';
 import { tasks } from '@/lib/data';
-import type { TaskStatus } from '@/lib/types';
+import type { Task, TaskStatus } from '@/lib/types';
+import * as React from 'react';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { Label } from '@/components/ui/label';
 
 const statusConfig: Record<
   TaskStatus,
@@ -71,18 +80,41 @@ const statusConfig: Record<
   },
 };
 
+const allCities = [...new Set(tasks.map(t => t.city))];
+const allFacilities = [...new Set(tasks.map(t => t.facility))];
+const allFloors = [...new Set(tasks.map(t => t.floor))];
+
 export default function DashboardPage() {
-  const totalTasks = tasks.length;
-  const overdueTasks = tasks.filter((t) => t.status === 'overdue').length;
-  const pendingTasks = tasks.filter((t) => t.status === 'pending').length;
-  const completedToday = tasks.filter(
+  const [filteredTasks, setFilteredTasks] = React.useState<Task[]>(tasks);
+  const [city, setCity] = React.useState<string>('all');
+  const [facility, setFacility] = React.useState<string>('all');
+  const [floor, setFloor] = React.useState<string>('all');
+
+  React.useEffect(() => {
+    let newFilteredTasks = tasks;
+    if (city !== 'all') {
+      newFilteredTasks = newFilteredTasks.filter(t => t.city === city);
+    }
+    if (facility !== 'all') {
+      newFilteredTasks = newFilteredTasks.filter(t => t.facility === facility);
+    }
+    if (floor !== 'all') {
+      newFilteredTasks = newFilteredTasks.filter(t => t.floor === floor);
+    }
+    setFilteredTasks(newFilteredTasks);
+  }, [city, facility, floor]);
+
+  const totalTasks = filteredTasks.length;
+  const overdueTasks = filteredTasks.filter((t) => t.status === 'overdue').length;
+  const pendingTasks = filteredTasks.filter((t) => t.status === 'pending').length;
+  const completedToday = filteredTasks.filter(
     (t) =>
       t.status === 'completed' &&
       new Date(t.dueDate).toDateString() === new Date().toDateString()
   ).length;
 
   const chartData = Object.entries(
-    tasks.reduce((acc, task) => {
+    filteredTasks.reduce((acc, task) => {
       acc[task.status] = (acc[task.status] || 0) + 1;
       return acc;
     }, {} as Record<TaskStatus, number>)
@@ -100,6 +132,54 @@ export default function DashboardPage() {
 
   return (
     <div className="grid gap-6">
+       <Card>
+        <CardHeader>
+          <CardTitle className="font-headline">Filters</CardTitle>
+          <CardDescription>
+            Filter tasks by city, facility, or floor.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="city-filter">City</Label>
+              <Select value={city} onValueChange={setCity}>
+                <SelectTrigger id="city-filter">
+                  <SelectValue placeholder="Select a city" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Cities</SelectItem>
+                  {allCities.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="facility-filter">Facility</Label>
+              <Select value={facility} onValueChange={setFacility}>
+                <SelectTrigger id="facility-filter">
+                  <SelectValue placeholder="Select a facility" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Facilities</SelectItem>
+                   {allFacilities.map(f => <SelectItem key={f} value={f}>{f}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="floor-filter">Floor</Label>
+              <Select value={floor} onValueChange={setFloor}>
+                <SelectTrigger id="floor-filter">
+                  <SelectValue placeholder="Select a floor" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Floors</SelectItem>
+                  {allFloors.map(f => <SelectItem key={f} value={f}>{f}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -200,7 +280,7 @@ export default function DashboardPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {tasks.slice(0, 4).map((task) => (
+                {filteredTasks.slice(0, 4).map((task) => (
                   <TableRow key={task.id}>
                     <TableCell>
                       <div className="font-medium">{task.title}</div>
