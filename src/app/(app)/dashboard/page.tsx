@@ -57,6 +57,8 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
+import { formatDistanceToNow } from 'date-fns';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 const statusConfig: Record<
   TaskStatus,
@@ -84,6 +86,69 @@ const allCities = [...new Set(tasks.map(t => t.city))];
 const allFacilities = [...new Set(tasks.map(t => t.facility))];
 const allFloors = [...new Set(tasks.map(t => t.floor))];
 
+function TaskDetailTable({ tasks, title }: { tasks: Task[], title: string }) {
+    if (tasks.length === 0) return null;
+
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle className="font-headline">{title}</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <Table>
+                    <TableHeader>
+                        <TableRow>
+                            <TableHead>Task</TableHead>
+                            <TableHead>Assigned To</TableHead>
+                            <TableHead>Age</TableHead>
+                            <TableHead className="text-right">Actions</TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        {tasks.map((task) => (
+                            <TableRow key={task.id}>
+                                <TableCell>
+                                    <div className="font-medium">{task.title}</div>
+                                    <div className="text-sm text-muted-foreground">
+                                        {task.location}
+                                    </div>
+                                </TableCell>
+                                <TableCell>
+                                    <div className="flex items-center gap-2">
+                                        <Avatar className="h-6 w-6">
+                                            <AvatarImage src={task.assignedToAvatar} />
+                                            <AvatarFallback>{task.assignedTo.charAt(0)}</AvatarFallback>
+                                        </Avatar>
+                                        <span className="text-sm">{task.assignedTo}</span>
+                                    </div>
+                                </TableCell>
+                                <TableCell>
+                                    {formatDistanceToNow(new Date(task.dueDate), { addSuffix: true })}
+                                </TableCell>
+                                <TableCell className="text-right">
+                                    <DropdownMenu>
+                                        <DropdownMenuTrigger asChild>
+                                            <Button size="icon" variant="ghost">
+                                                <MoreHorizontal className="h-4 w-4" />
+                                            </Button>
+                                        </DropdownMenuTrigger>
+                                        <DropdownMenuContent align="end">
+                                            <DropdownMenuItem asChild>
+                                                <Link href={`/tasks/${task.id}`}>View Details</Link>
+                                            </DropdownMenuItem>
+                                            <DropdownMenuItem>Re-assign</DropdownMenuItem>
+                                        </DropdownMenuContent>
+                                    </DropdownMenu>
+                                </TableCell>
+                            </TableRow>
+                        ))}
+                    </TableBody>
+                </Table>
+            </CardContent>
+        </Card>
+    );
+}
+
 export default function DashboardPage() {
   const [filteredTasks, setFilteredTasks] = React.useState<Task[]>(tasks);
   const [city, setCity] = React.useState<string>('all');
@@ -105,13 +170,16 @@ export default function DashboardPage() {
   }, [city, facility, floor]);
 
   const totalTasks = filteredTasks.length;
-  const overdueTasks = filteredTasks.filter((t) => t.status === 'overdue').length;
-  const pendingTasks = filteredTasks.filter((t) => t.status === 'pending').length;
+  const overdueTasksCount = filteredTasks.filter((t) => t.status === 'overdue').length;
+  const pendingTasksCount = filteredTasks.filter((t) => t.status === 'pending').length;
   const completedToday = filteredTasks.filter(
     (t) =>
       t.status === 'completed' &&
       new Date(t.dueDate).toDateString() === new Date().toDateString()
   ).length;
+    
+  const overdueTasks = filteredTasks.filter(t => t.status === 'overdue');
+  const pendingTasks = filteredTasks.filter(t => t.status === 'pending');
 
   const chartData = Object.entries(
     filteredTasks.reduce((acc, task) => {
@@ -197,7 +265,7 @@ export default function DashboardPage() {
             <Clock className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold font-headline">{pendingTasks}</div>
+            <div className="text-2xl font-bold font-headline">{pendingTasksCount}</div>
             <p className="text-xs text-muted-foreground">Waiting to be started</p>
           </CardContent>
         </Card>
@@ -222,11 +290,16 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold font-headline text-destructive">
-              {overdueTasks}
+              {overdueTasksCount}
             </div>
             <p className="text-xs text-muted-foreground">Require immediate attention</p>
           </CardContent>
         </Card>
+      </div>
+      
+      <div className="grid gap-6">
+        <TaskDetailTable tasks={overdueTasks} title="Overdue Tasks" />
+        <TaskDetailTable tasks={pendingTasks} title="Pending Tasks" />
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
