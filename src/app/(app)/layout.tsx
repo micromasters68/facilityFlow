@@ -45,6 +45,8 @@ import { Input } from '@/components/ui/input';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
+import type { User, UserRole } from '@/lib/types';
+import { users } from '@/lib/data';
 
 const navItems = [
   { href: '/dashboard', icon: Home, label: 'Dashboard' },
@@ -53,7 +55,7 @@ const navItems = [
 ];
 
 const onboardSubItems = [
-  { href: '/onboard/city', icon: Landmark, label: 'City' },
+  { href: '/onboard/city', icon: Landmark, label: 'City', requiredRole: 'admin' },
   { href: '/onboard/facility', icon: Building2, label: 'Facility' },
   { href: '/onboard/building', icon: Building, label: 'Building' },
   { href: '/onboard/floor', icon: Layers, label: 'Floor' },
@@ -67,7 +69,23 @@ const settingsItem = { href: '/settings', icon: Settings, label: 'Settings' };
 
 function AppSidebar() {
   const pathname = usePathname();
+  // MOCK: Simulate a logged-in user. We will use 'supervisor' as 'Facility Manager' for now.
+  // To test the Super User (admin), change this to 'admin'.
+  const currentUserRole: UserRole = 'supervisor'; 
+  
   const isOnboardPath = onboardSubItems.some(item => pathname.startsWith(item.href)) || pathname.startsWith('/onboard');
+
+  const visibleOnboardItems = onboardSubItems.filter(item => {
+    if (currentUserRole === 'admin') {
+      return true; // Admin sees everything
+    }
+    if (currentUserRole === 'supervisor' && item.requiredRole !== 'admin') {
+        return true; // Supervisor sees everything except items requiring admin
+    }
+    // Add more role logic here if needed
+    return !item.requiredRole;
+  });
+
 
   return (
     <Sidebar>
@@ -110,7 +128,7 @@ function AppSidebar() {
               </CollapsibleTrigger>
               <CollapsibleContent className="data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up overflow-hidden">
                 <ul className="flex flex-col gap-1 ml-7 pl-2 border-l border-border">
-                  {onboardSubItems.map((item) => (
+                  {visibleOnboardItems.map((item) => (
                     <li key={item.href}>
                       <SidebarMenuButton
                         asChild
@@ -152,7 +170,19 @@ function AppSidebar() {
 function MobileSidebar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = React.useState(false);
+  // MOCK: Simulate a logged-in user. We will use 'supervisor' as 'Facility Manager' for now.
+  const currentUserRole: UserRole = 'supervisor';
   const isOnboardPath = onboardSubItems.some(item => pathname.startsWith(item.href)) || pathname.startsWith('/onboard');
+
+  const visibleOnboardItems = onboardSubItems.filter(item => {
+    if (currentUserRole === 'admin') {
+      return true; // Admin sees everything
+    }
+    if (currentUserRole === 'supervisor' && item.requiredRole !== 'admin') {
+        return true; // Supervisor sees everything except items requiring admin
+    }
+    return !item.requiredRole;
+  });
 
   React.useEffect(() => {
     setIsOpen(false);
@@ -204,7 +234,7 @@ function MobileSidebar() {
                 </CollapsibleTrigger>
                 <CollapsibleContent className="data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up overflow-hidden">
                   <ul className="flex flex-col gap-1 ml-7 pl-2 border-l border-border">
-                    {onboardSubItems.map((item) => (
+                    {visibleOnboardItems.map((item) => (
                       <li key={item.href}>
                         <SidebarMenuButton
                           asChild

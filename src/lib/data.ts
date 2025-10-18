@@ -21,11 +21,18 @@ export const users: User[] = [
   },
   {
     id: 'user-3',
-    name: 'Admin',
+    name: 'Admin User',
     email: 'admin@example.com',
     role: 'admin',
     avatarUrl: 'https://picsum.photos/seed/admin/100/100',
   },
+  {
+    id: 'user-4',
+    name: 'Facility Manager',
+    email: 'manager@example.com',
+    role: 'supervisor',
+    avatarUrl: 'https://picsum.photos/seed/manager/100/100',
+  }
 ];
 
 export const roles: Role[] = [
@@ -186,5 +193,3 @@ export const tasks: Task[] = [
     }
   },
 ];
-
-    

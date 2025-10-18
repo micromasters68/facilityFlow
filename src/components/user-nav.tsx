@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -15,7 +16,9 @@ import { LogOut, User as UserIcon, Settings } from 'lucide-react';
 import { users } from '@/lib/data'; // Mock data
 
 export function UserNav() {
-  const user = users.find(u => u.role === 'admin'); // Mocking logged-in admin
+  // MOCK: Simulate a logged-in user. We will use 'supervisor' as 'Facility Manager' for now.
+  // To test the Super User (admin), change this to 'admin'.
+  const user = users.find(u => u.role === 'supervisor'); 
 
   if (!user) return null;
 
