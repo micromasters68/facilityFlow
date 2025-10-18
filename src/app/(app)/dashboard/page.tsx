@@ -46,8 +46,8 @@ import {
   ChartContainer,
   ChartTooltipContent,
 } from '@/components/ui/chart';
-import { tasks } from '@/lib/data';
-import type { Task, TaskStatus } from '@/lib/types';
+import { tasks, users } from '@/lib/data';
+import type { Task, TaskStatus, UserRole } from '@/lib/types';
 import * as React from 'react';
 import {
   Select,
@@ -86,7 +86,7 @@ const allCities = [...new Set(tasks.map(t => t.city))];
 const allFacilities = [...new Set(tasks.map(t => t.facility))];
 const allFloors = [...new Set(tasks.map(t => t.floor))];
 
-function TaskDetailTable({ tasks, title }: { tasks: Task[], title: string }) {
+function TaskDetailTable({ tasks, title, canReassign }: { tasks: Task[], title: string, canReassign: boolean }) {
     if (tasks.length === 0) return null;
 
     return (
@@ -136,7 +136,7 @@ function TaskDetailTable({ tasks, title }: { tasks: Task[], title: string }) {
                                             <DropdownMenuItem asChild>
                                                 <Link href={`/tasks/${task.id}`}>View Details</Link>
                                             </DropdownMenuItem>
-                                            <DropdownMenuItem>Re-assign</DropdownMenuItem>
+                                            {canReassign && <DropdownMenuItem>Re-assign</DropdownMenuItem>}
                                         </DropdownMenuContent>
                                     </DropdownMenu>
                                 </TableCell>
@@ -150,6 +150,10 @@ function TaskDetailTable({ tasks, title }: { tasks: Task[], title: string }) {
 }
 
 export default function DashboardPage() {
+  // MOCK: Simulate a logged-in user.
+  const currentUserRole: UserRole = 'supervisor';
+  const canReassign = currentUserRole === 'admin' || currentUserRole === 'supervisor';
+
   const [filteredTasks, setFilteredTasks] = React.useState<Task[]>(tasks);
   const [city, setCity] = React.useState<string>('all');
   const [facility, setFacility] = React.useState<string>('all');
@@ -298,8 +302,8 @@ export default function DashboardPage() {
       </div>
       
       <div className="grid gap-6">
-        <TaskDetailTable tasks={overdueTasks} title="Overdue Tasks" />
-        <TaskDetailTable tasks={pendingTasks} title="Pending Tasks" />
+        <TaskDetailTable tasks={overdueTasks} title="Overdue Tasks" canReassign={canReassign} />
+        <TaskDetailTable tasks={pendingTasks} title="Pending Tasks" canReassign={canReassign} />
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
@@ -381,7 +385,7 @@ export default function DashboardPage() {
                           <DropdownMenuItem asChild>
                             <Link href={`/tasks/${task.id}`}>View Details</Link>
                           </DropdownMenuItem>
-                          <DropdownMenuItem>Re-assign</DropdownMenuItem>
+                          {canReassign && <DropdownMenuItem>Re-assign</DropdownMenuItem>}
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </TableCell>

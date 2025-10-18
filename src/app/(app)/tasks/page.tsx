@@ -1,6 +1,9 @@
+
+'use client';
+
 import Link from 'next/link';
 import { tasks } from '@/lib/data';
-import type { Task, TaskStatus } from '@/lib/types';
+import type { Task, TaskStatus, UserRole } from '@/lib/types';
 import { Badge } from '@/components/ui/badge';
 import {
   Card,
@@ -62,7 +65,9 @@ function TaskCard({ task }: { task: Task }) {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuItem>View Details</DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link href={`/tasks/${task.id}`}>View Details</Link>
+            </DropdownMenuItem>
             <DropdownMenuItem>Mark as Complete</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -96,6 +101,10 @@ function TaskCard({ task }: { task: Task }) {
 }
 
 export default function TasksPage() {
+  // MOCK: Simulate a logged-in user.
+  const currentUserRole: UserRole = 'supervisor';
+  const canCreateTasks = currentUserRole === 'admin' || currentUserRole === 'supervisor';
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -105,10 +114,12 @@ export default function TasksPage() {
             Manage and track all housekeeping jobs.
           </p>
         </div>
-        <Button>
-          <PlusCircle className="mr-2 h-4 w-4" />
-          New Task
-        </Button>
+        {canCreateTasks && (
+            <Button>
+                <PlusCircle className="mr-2 h-4 w-4" />
+                New Task
+            </Button>
+        )}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
