@@ -92,8 +92,8 @@ function AppSidebar() {
               </SidebarMenuButton>
             </SidebarMenuItem>
           ))}
-          <Collapsible defaultOpen={isOnboardPath}>
-            <SidebarMenuItem>
+          <SidebarMenuItem>
+            <Collapsible defaultOpen={isOnboardPath}>
               <CollapsibleTrigger asChild>
                 <SidebarMenuButton
                   className="w-full justify-between"
@@ -107,26 +107,26 @@ function AppSidebar() {
                   <ChevronDown className="size-4 shrink-0 transition-transform duration-200" />
                 </SidebarMenuButton>
               </CollapsibleTrigger>
-            </SidebarMenuItem>
-            <CollapsibleContent className="data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up overflow-hidden">
-              <ul className="flex flex-col gap-1 ml-7 pl-2 border-l border-border">
-                {onboardSubItems.map((item) => (
-                  <li key={item.href}>
-                    <SidebarMenuButton
-                      asChild
-                      isActive={pathname === item.href}
-                      className="h-8"
-                    >
-                      <Link href={item.href}>
-                        <item.icon />
-                        <span>{item.label}</span>
-                      </Link>
-                    </SidebarMenuButton>
-                  </li>
-                ))}
-              </ul>
-            </CollapsibleContent>
-          </Collapsible>
+              <CollapsibleContent className="data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up overflow-hidden">
+                <ul className="flex flex-col gap-1 ml-7 pl-2 border-l border-border">
+                  {onboardSubItems.map((item) => (
+                    <li key={item.href}>
+                      <SidebarMenuButton
+                        asChild
+                        isActive={pathname === item.href}
+                        className="h-8"
+                      >
+                        <Link href={item.href}>
+                          <item.icon />
+                          <span>{item.label}</span>
+                        </Link>
+                      </SidebarMenuButton>
+                    </li>
+                  ))}
+                </ul>
+              </CollapsibleContent>
+            </Collapsible>
+          </SidebarMenuItem>
            <SidebarMenuItem>
               <SidebarMenuButton
                 asChild
@@ -187,8 +187,8 @@ function MobileSidebar() {
                 </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
-            <Collapsible defaultOpen={isOnboardPath}>
-              <SidebarMenuItem>
+            <SidebarMenuItem>
+              <Collapsible defaultOpen={isOnboardPath}>
                 <CollapsibleTrigger asChild>
                   <SidebarMenuButton
                     className="w-full justify-between"
@@ -201,26 +201,26 @@ function MobileSidebar() {
                     <ChevronDown className="size-4 shrink-0 transition-transform duration-200" />
                   </SidebarMenuButton>
                 </CollapsibleTrigger>
-              </SidebarMenuItem>
-              <CollapsibleContent className="data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up overflow-hidden">
-                <ul className="flex flex-col gap-1 ml-7 pl-2 border-l border-border">
-                  {onboardSubItems.map((item) => (
-                    <li key={item.href}>
-                      <SidebarMenuButton
-                        asChild
-                        isActive={pathname === item.href}
-                        className="h-8"
-                      >
-                        <Link href={item.href}>
-                           <item.icon />
-                          <span>{item.label}</span>
-                        </Link>
-                      </SidebarMenuButton>
-                    </li>
-                  ))}
-                </ul>
-              </CollapsibleContent>
-            </Collapsible>
+                <CollapsibleContent className="data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up overflow-hidden">
+                  <ul className="flex flex-col gap-1 ml-7 pl-2 border-l border-border">
+                    {onboardSubItems.map((item) => (
+                      <li key={item.href}>
+                        <SidebarMenuButton
+                          asChild
+                          isActive={pathname === item.href}
+                          className="h-8"
+                        >
+                          <Link href={item.href}>
+                             <item.icon />
+                            <span>{item.label}</span>
+                          </Link>
+                        </SidebarMenuButton>
+                      </li>
+                    ))}
+                  </ul>
+                </CollapsibleContent>
+              </Collapsible>
+            </SidebarMenuItem>
             <SidebarMenuItem>
                 <SidebarMenuButton
                   asChild
