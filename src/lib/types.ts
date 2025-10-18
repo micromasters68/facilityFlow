@@ -38,3 +38,9 @@ export type User = {
   role: UserRole;
   avatarUrl: string;
 };
+
+export type Role = {
+    id: string;
+    name: string;
+    description: string;
+};

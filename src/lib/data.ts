@@ -1,4 +1,4 @@
-import type { Task, User, AssetType } from './types';
+import type { Task, User, AssetType, Role } from './types';
 import { PlaceHolderImages } from './placeholder-images';
 
 const findImage = (id: string) => PlaceHolderImages.find(img => img.id === id)?.imageUrl || '';
@@ -25,6 +25,29 @@ export const users: User[] = [
     role: 'admin',
     avatarUrl: 'https://picsum.photos/seed/admin/100/100',
   },
+];
+
+export const roles: Role[] = [
+    {
+        id: 'role-1',
+        name: 'Facility Manager',
+        description: 'Manages facilities and infrastructure.',
+    },
+    {
+        id: 'role-2',
+        name: 'H K Supervisor',
+        description: 'Supervises housekeeping staff and operations.',
+    },
+    {
+        id: 'role-3',
+        name: 'Boy',
+        description: 'General assistance and support tasks.',
+    },
+    {
+        id: 'role-4',
+        name: 'Janitor',
+        description: 'Responsible for cleaning and maintenance.',
+    },
 ];
 
 export const tasks: Task[] = [
