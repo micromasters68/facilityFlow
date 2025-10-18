@@ -67,25 +67,27 @@ const onboardSubItems = [
 
 const settingsItem = { href: '/settings', icon: Settings, label: 'Settings' };
 
+// MOCK: Simulate a logged-in user. We will use 'supervisor' as 'Facility Manager' for now.
+// To test the Super User (admin), change this to 'admin'.
+const currentUserRole: UserRole = 'supervisor';
+
+const getVisibleOnboardItems = (role: UserRole) => {
+    return onboardSubItems.filter(item => {
+        if (role === 'admin') {
+            return true; // Admin sees everything
+        }
+        if (role === 'supervisor' && item.requiredRole !== 'admin') {
+            return true; // Supervisor sees everything except items requiring admin
+        }
+        return !item.requiredRole;
+    });
+};
+
+const visibleOnboardItems = getVisibleOnboardItems(currentUserRole);
+
 function AppSidebar() {
   const pathname = usePathname();
-  // MOCK: Simulate a logged-in user. We will use 'supervisor' as 'Facility Manager' for now.
-  // To test the Super User (admin), change this to 'admin'.
-  const currentUserRole: UserRole = 'supervisor'; 
-  
   const isOnboardPath = onboardSubItems.some(item => pathname.startsWith(item.href)) || pathname.startsWith('/onboard');
-
-  const visibleOnboardItems = onboardSubItems.filter(item => {
-    if (currentUserRole === 'admin') {
-      return true; // Admin sees everything
-    }
-    if (currentUserRole === 'supervisor' && item.requiredRole !== 'admin') {
-        return true; // Supervisor sees everything except items requiring admin
-    }
-    // Add more role logic here if needed
-    return !item.requiredRole;
-  });
-
 
   return (
     <Sidebar>
@@ -170,19 +172,7 @@ function AppSidebar() {
 function MobileSidebar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = React.useState(false);
-  // MOCK: Simulate a logged-in user. We will use 'supervisor' as 'Facility Manager' for now.
-  const currentUserRole: UserRole = 'supervisor';
   const isOnboardPath = onboardSubItems.some(item => pathname.startsWith(item.href)) || pathname.startsWith('/onboard');
-
-  const visibleOnboardItems = onboardSubItems.filter(item => {
-    if (currentUserRole === 'admin') {
-      return true; // Admin sees everything
-    }
-    if (currentUserRole === 'supervisor' && item.requiredRole !== 'admin') {
-        return true; // Supervisor sees everything except items requiring admin
-    }
-    return !item.requiredRole;
-  });
 
   React.useEffect(() => {
     setIsOpen(false);
