@@ -49,7 +49,6 @@ const navItems = [
   { href: '/dashboard', icon: Home, label: 'Dashboard' },
   { href: '/tasks', icon: ListChecks, label: 'Tasks' },
   { href: '/reports', icon: FileText, label: 'Reports' },
-  { href: '/settings', icon: Settings, label: 'Settings' },
 ];
 
 const onboardSubItems = [
@@ -62,6 +61,8 @@ const onboardSubItems = [
   { href: '/staff', icon: Users, label: 'Staff' },
   { href: '/role', icon: Shield, label: 'Role' },
 ];
+
+const settingsItem = { href: '/settings', icon: Settings, label: 'Settings' };
 
 function AppSidebar() {
   const pathname = usePathname();
@@ -126,6 +127,18 @@ function AppSidebar() {
               </ul>
             </CollapsibleContent>
           </Collapsible>
+           <SidebarMenuItem>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname.startsWith(settingsItem.href)}
+                tooltip={settingsItem.label}
+              >
+                <Link href={settingsItem.href}>
+                  <settingsItem.icon />
+                  <span>{settingsItem.label}</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
         </SidebarMenu>
       </SidebarContent>
       <SidebarFooter className="p-4">
@@ -208,6 +221,17 @@ function MobileSidebar() {
                 </ul>
               </CollapsibleContent>
             </Collapsible>
+            <SidebarMenuItem>
+                <SidebarMenuButton
+                  asChild
+                  isActive={pathname.startsWith(settingsItem.href)}
+                >
+                  <Link href={settingsItem.href}>
+                    <settingsItem.icon />
+                    <span>{settingsItem.label}</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
           </SidebarMenu>
         </SidebarContent>
       </SheetContent>
