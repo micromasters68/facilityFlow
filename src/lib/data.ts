@@ -76,6 +76,10 @@ export const tasks: Task[] = [
       { id: 'c1-9', label: 'Refill Sugar', isCompleted: false },
     ],
     beforeImage: findImage('dirty-coffee-machine'),
+    feedback: {
+      rating: 2,
+      comment: 'This needs to be completed by the end of the day. Please prioritize.',
+    },
   },
   {
     id: 'task-2',
@@ -126,6 +130,10 @@ export const tasks: Task[] = [
       { id: 'c3-10', label: 'Refill Polish', isCompleted: false },
     ],
     beforeImage: findImage('dirty-toilet'),
+    feedback: {
+      rating: 1,
+      comment: 'This is overdue. What is the status? Please complete immediately.',
+    },
   },
   {
     id: 'task-4',
