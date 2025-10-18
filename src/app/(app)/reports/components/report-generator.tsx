@@ -76,7 +76,7 @@ export function ReportGenerator() {
               <input
                 type="hidden"
                 name="dateRange"
-                value={JSON.stringify(date)}
+                value={JSON.stringify(date || {})}
               />
               <Popover>
                 <PopoverTrigger asChild>
