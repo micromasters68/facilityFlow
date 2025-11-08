@@ -1,6 +1,5 @@
 
 
-
 'use client';
 
 import {
@@ -36,7 +35,7 @@ import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/icons';
 import { UserNav } from '@/components/user-nav';
 import { Input } from '@/components/ui/input';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { navItems, onboardSubItems, settingsItem, visibleOnboardItems } from '@/lib/config';
 import { Toaster } from '@/components/ui/toaster';
 
@@ -142,8 +141,9 @@ function MobileSidebar() {
         </Button>
       </SheetTrigger>
       <SheetContent side="left" className="bg-sidebar p-0 w-72">
-        <SidebarHeader className="border-b">
-          <div className="flex items-center gap-2 p-2">
+        <SidebarHeader className="border-b p-2">
+           <SheetTitle className="sr-only">Main Menu</SheetTitle>
+          <div className="flex items-center gap-2">
             <Logo className="size-7 text-primary" />
             <span className="text-lg font-semibold font-headline">FacilityFlow</span>
           </div>
