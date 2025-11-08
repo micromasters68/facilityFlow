@@ -2,7 +2,7 @@
 'use client';
 
 import { tasks as initialTasks } from '@/lib/data';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import {
   Card,
   CardContent,
@@ -33,13 +33,11 @@ import { CameraDialog } from './components/camera-dialog';
 import type { Task } from '@/lib/types';
 
 
-export default function TaskDetailPage({
-  params,
-}: {
-  params: { taskId: string };
-}) {
+export default function TaskDetailPage() {
+  const params = useParams();
+  const taskId = Array.isArray(params.taskId) ? params.taskId[0] : params.taskId;
   const [tasks, setTasks] = React.useState(initialTasks);
-  const task = tasks.find((t) => t.id === params.taskId);
+  const task = tasks.find((t) => t.id === taskId);
 
   const [isCameraOpen, setIsCameraOpen] = React.useState(false);
   const [activePhotoType, setActivePhotoType] = React.useState<'before' | 'after' | null>(null);
