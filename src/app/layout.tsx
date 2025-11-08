@@ -38,7 +38,7 @@ import { Input } from '@/components/ui/input';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { navItems, onboardSubItems, settingsItem, visibleOnboardItems } from '@/lib/config';
-
+import { Toaster } from '@/components/ui/toaster';
 
 function AppSidebar() {
   const pathname = usePathname();
@@ -215,34 +215,29 @@ function MobileSidebar() {
   );
 }
 
-export default function AppLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <SidebarProvider>
-      <div className="flex min-h-screen">
-        <div className="hidden md:block">
-          <AppSidebar />
-        </div>
-        <main className="flex-1 bg-background">
-          <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-card px-4 sm:h-16 sm:px-6">
-            <MobileSidebar />
-            <div className="relative flex-1 md:grow-0">
-              <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-              <Input
-                type="search"
-                placeholder="Search..."
-                className="w-full rounded-lg bg-background pl-8 md:w-[200px] lg:w-[320px]"
-              />
-            </div>
-            <div className="ml-auto">
-              {/* Future actions can go here, like a Theme Toggle */}
-            </div>
-            <div className="hidden md:block">
-              <UserNav />
-            </div>
-          </header>
-          <div className="p-4 sm:p-6">{children}</div>
-        </main>
-      </div>
-    </SidebarProvider>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body>
+        {children}
+        <Toaster />
+      </body>
+    </html>
   );
 }
