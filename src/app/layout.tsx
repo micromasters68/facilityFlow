@@ -68,7 +68,7 @@ function AppSidebar() {
               </SidebarMenuButton>
             </SidebarMenuItem>
           ))}
-          <SidebarMenuItem asChild>
+          <SidebarMenuItem>
             <Collapsible defaultOpen={isOnboardPath}>
               <CollapsibleTrigger asChild>
                 <SidebarMenuButton
@@ -86,7 +86,7 @@ function AppSidebar() {
               <CollapsibleContent className="data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up overflow-hidden">
                 <ul className="flex flex-col gap-1 ml-7 pl-2 border-l border-border">
                   {visibleOnboardItems.map((item) => (
-                    <li key={item.href}>
+                    <SidebarMenuItem key={item.href}>
                       <SidebarMenuButton
                         asChild
                         isActive={pathname === item.href}
@@ -97,7 +97,7 @@ function AppSidebar() {
                           <span>{item.label}</span>
                         </Link>
                       </SidebarMenuButton>
-                    </li>
+                    </SidebarMenuItem>
                   ))}
                 </ul>
               </CollapsibleContent>
@@ -163,7 +163,7 @@ function MobileSidebar() {
                 </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
-            <SidebarMenuItem asChild>
+            <SidebarMenuItem>
               <Collapsible defaultOpen={isOnboardPath}>
                 <CollapsibleTrigger asChild>
                   <SidebarMenuButton
@@ -180,7 +180,7 @@ function MobileSidebar() {
                 <CollapsibleContent className="data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up overflow-hidden">
                   <ul className="flex flex-col gap-1 ml-7 pl-2 border-l border-border">
                     {visibleOnboardItems.map((item) => (
-                      <li key={item.href}>
+                      <SidebarMenuItem key={item.href}>
                         <SidebarMenuButton
                           asChild
                           isActive={pathname === item.href}
@@ -191,7 +191,7 @@ function MobileSidebar() {
                             <span>{item.label}</span>
                           </Link>
                         </SidebarMenuButton>
-                      </li>
+                      </SidebarMenuItem>
                     ))}
                   </ul>
                 </CollapsibleContent>
@@ -215,11 +215,48 @@ function MobileSidebar() {
   );
 }
 
+
+function AppLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <SidebarProvider>
+      <div className="flex min-h-screen">
+        <div className="hidden md:block">
+          <AppSidebar />
+        </div>
+        <main className="flex-1 bg-background">
+          <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-card px-4 sm:h-16 sm:px-6">
+            <MobileSidebar />
+            <div className="relative flex-1 md:grow-0">
+              <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+              <Input
+                type="search"
+                placeholder="Search..."
+                className="w-full rounded-lg bg-background pl-8 md:w-[200px] lg:w-[320px]"
+              />
+            </div>
+            <div className="ml-auto">
+              {/* Future actions can go here, like a Theme Toggle */}
+            </div>
+            <div className="hidden md:block">
+              <UserNav />
+            </div>
+          </header>
+          <div className="p-4 sm:p-6">{children}</div>
+        </main>
+      </div>
+    </SidebarProvider>
+  );
+}
+
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const pathname = usePathname();
+  const isAppRoute = !['/login', '/signup'].includes(pathname);
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -235,7 +272,7 @@ export default function RootLayout({
         />
       </head>
       <body>
-        {children}
+        {isAppRoute ? <AppLayout>{children}</AppLayout> : children}
         <Toaster />
       </body>
     </html>
