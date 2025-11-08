@@ -1,5 +1,6 @@
 
 
+
 'use client';
 
 import {
@@ -35,7 +36,6 @@ import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/icons';
 import { UserNav } from '@/components/user-nav';
 import { Input } from '@/components/ui/input';
-import { useIsMobile } from '@/hooks/use-mobile';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { navItems, onboardSubItems, settingsItem, visibleOnboardItems } from '@/lib/config';
 import { Toaster } from '@/components/ui/toaster';
@@ -68,7 +68,7 @@ function AppSidebar() {
               </SidebarMenuButton>
             </SidebarMenuItem>
           ))}
-          <SidebarMenuItem>
+          <SidebarMenuItem asChild>
             <Collapsible defaultOpen={isOnboardPath}>
               <CollapsibleTrigger asChild>
                 <SidebarMenuButton
@@ -86,7 +86,7 @@ function AppSidebar() {
               <CollapsibleContent className="data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up overflow-hidden">
                 <ul className="flex flex-col gap-1 ml-7 pl-2 border-l border-border">
                   {visibleOnboardItems.map((item) => (
-                    <SidebarMenuItem key={item.href}>
+                    <li key={item.href}>
                       <SidebarMenuButton
                         asChild
                         isActive={pathname === item.href}
@@ -97,7 +97,7 @@ function AppSidebar() {
                           <span>{item.label}</span>
                         </Link>
                       </SidebarMenuButton>
-                    </SidebarMenuItem>
+                    </li>
                   ))}
                 </ul>
               </CollapsibleContent>
@@ -163,7 +163,7 @@ function MobileSidebar() {
                 </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
-            <SidebarMenuItem>
+            <SidebarMenuItem asChild>
               <Collapsible defaultOpen={isOnboardPath}>
                 <CollapsibleTrigger asChild>
                   <SidebarMenuButton
@@ -180,7 +180,7 @@ function MobileSidebar() {
                 <CollapsibleContent className="data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up overflow-hidden">
                   <ul className="flex flex-col gap-1 ml-7 pl-2 border-l border-border">
                     {visibleOnboardItems.map((item) => (
-                      <SidebarMenuItem key={item.href}>
+                      <li key={item.href}>
                         <SidebarMenuButton
                           asChild
                           isActive={pathname === item.href}
@@ -191,7 +191,7 @@ function MobileSidebar() {
                             <span>{item.label}</span>
                           </Link>
                         </SidebarMenuButton>
-                      </SidebarMenuItem>
+                      </li>
                     ))}
                   </ul>
                 </CollapsibleContent>
