@@ -2,6 +2,7 @@
 
 'use client';
 
+import './globals.css';
 import {
   Home,
   ListChecks,
